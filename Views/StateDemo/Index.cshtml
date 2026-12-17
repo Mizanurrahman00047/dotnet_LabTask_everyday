@@ -1,0 +1,58 @@
+﻿@{
+	ViewData["Title"] = "State Management Demo";
+}
+<div class="container mt-4">
+	<h2 class="mb-4">Session & Cookie Management</h2>
+	<div class="row g-4">
+		<!-- Session Card -->
+		<div class="col-md-6">
+			<div class="card shadow-sm h-100">
+				<div class="card-header bg-primary text-white">
+					<h5 class="mb-0">Session State</h5>
+				</div>
+				<div class="card-body">
+					<p><strong>Current Session User:</strong> @ViewBag.SessionUser</p>
+					<p><strong>Visit Counter:</strong> @ViewBag.SessionCounter</p>
+
+					<form asp-action="SetSessionData" method="post" class="mt-3">
+						<div class="mb-2">
+							<input type="text" name="username" class="form-control"
+								   placeholder="Enter session username" required />
+						</div>
+						<button type="submit" class="btn btn-outline-primary btn-sm">
+							Update
+							Session
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<!-- Cookie Card -->
+		<div class="col-md-6">
+			<div class="card shadow-sm h-100">
+				<div class="card-header bg-success text-white">
+					<h5 class="mb-0">Direct Cookie State</h5>
+				</div>
+				<div class="card-body">
+					<p><strong>Theme Preference:</strong> <span class="badge bgsecondary">@ViewBag.ThemeCookie</span></p>
+					<form asp-action="SetThemeCookie" method="post" class="mt-3">
+						<div class="mb-2">
+							<select name="theme" class="form-select">
+								<option value="Light Mode">Light Mode</option>
+								<option value="Dark Mode">Dark Mode</option>
+								<option value="Solarized Blue">Solarized Blue</option>
+							</select>
+						</div>
+						<button type="submit" class="btn btn-outline-success btn-sm">
+							Save
+							Cookie
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="mt-4">
+		<a asp-action="ClearState" class="btn btn-danger">Clear Session & Delete Cookie</a>
+	</div>
+</div>

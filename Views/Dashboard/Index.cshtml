@@ -1,0 +1,52 @@
+﻿@{
+	ViewData["Title"] = "Dashboard";
+}
+<div class="container mt-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h2>Welcome, @ViewBag.Username!</h2>
+		<form asp-controller="Account" asp-action="Logout" method="post">
+			<button type="submit" class="btn btn-outline-danger">Log Out</button>
+		</form>
+	</div>
+	<div class="row g-4">
+		<div class="col-md-4">
+			<div class="card border-primary shadow-sm h-100">
+				<div class="card-body">
+					<h5 class="card-title text-primary">General Dashboard</h5>
+					<p class="card-text text-muted">
+						Accessible to all authenticated users (Admin,
+						Manager, User).
+					</p>
+					<span class="badge bg-success">Active Access</span>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card border-warning shadow-sm h-100">
+				<div class="card-body">
+					<h5 class="card-title text-warning">Management Portal</h5>
+					<p class="card-text text-muted">
+						Accessible only to Admin and Manager
+						roles.
+					</p>
+					<a asp-action="Management" class="btn btn-warning btn-sm">
+						Go to
+						Management
+					</a>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card border-danger shadow-sm h-100">
+				<div class="card-body">
+					<h5 class="card-title text-danger">Admin Panel</h5>
+					<p class="card-text text-muted">
+						Restricted exclusively to Administrator
+						accounts.
+					</p>
+					<a asp-action="AdminOnly" class="btn btn-danger btn-sm">Go to Admin Panel</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

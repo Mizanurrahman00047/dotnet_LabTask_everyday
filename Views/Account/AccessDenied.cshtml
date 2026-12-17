@@ -1,0 +1,17 @@
+﻿@{
+	ViewData["Title"] = "Access Denied";
+}
+<div class="container mt-5 text-center">
+	<div class="card border-danger shadow-sm mx-auto" style="max-width: 500px;">
+		<div class="card-body p-5">
+			<h1 class="text-danger display-4">403</h1>
+			<h3 class="card-title text-danger">Access Denied</h3>
+			<p class="card-text text-muted mt-3">
+				You do not have the required role permissions to access this page.
+			</p>
+			<div class="mt-4">
+				<a asp-controller="Dashboard" asp-action="Index" class="btn btn-outlineprimary">Return to Dashboard</a>
+			</div>
+		</div>
+	</div>
+</div>
